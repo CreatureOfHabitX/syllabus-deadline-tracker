@@ -1,0 +1,9 @@
+{
+  "folder": "sample_syllabi",
+  "urls": [],
+  "year": 2026,
+  "remind_days": 7,
+  "output": "out",
+  "email": {"dry_run": true, "from": "you@example.com", "to": "you@example.com",
+            "host": "smtp.gmail.com", "port": 587, "user": "you@example.com"}
+}
