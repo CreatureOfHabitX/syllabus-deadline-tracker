@@ -87,7 +87,7 @@ def build_email(due, config):
 def send(message, config, out):
     if config.get("dry_run", True):
         (out / "outbox.txt").write_text(message.as_string(), encoding="utf-8")
-        print("\n--- DRY RUN EMAIL ---\n" + message.as_string())
+        print(f"\n--- DRY RUN EMAIL ---\nSubject: {message['Subject']}\n\n{message.get_content()}")
         return
     with smtplib.SMTP(config["host"], config.get("port", 587), timeout=20) as smtp:
         smtp.starttls()
@@ -114,6 +114,9 @@ def run(config, today):
             found, bad = parse_pdf(path, config.get("year", today.year))
             events += found
             issues += bad
+        for issue in issues:
+            if issue.reason.startswith(("NO ", "COULD NOT")):
+                print(f"WARNING {issue.course}: {issue.reason}")
         rows = merge(load(out / "events.csv"), events)
         horizon = today + timedelta(days=config.get("remind_days", 7))
         due = []

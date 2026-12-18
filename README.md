@@ -21,7 +21,10 @@ Reads syllabus PDFs, extracts deadlines, writes a calendar CSV and emails remind
 - Reminder once per event; failed email is retried next run
 - Optional PDF download by URL with timeout and retry
 
+- Week tables: "X due by the end of the week" is dated to that Sunday; date ranges keep both ends
+
 ## Limitations
+Syllabi with only week numbers produce no dates (you get a warning). Recall comes first, so expect many "verify" items.
 No OCR; one calendar year per config; wrapped table cells and dates like "Week 3" may be missed;
 a rescheduled deadline appears as a new event and the old one is kept (see the log).
 Always check new syllabi by eye.
