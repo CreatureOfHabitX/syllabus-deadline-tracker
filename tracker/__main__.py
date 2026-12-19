@@ -86,8 +86,9 @@ def build_email(due, config):
 
 def send(message, config, out):
     if config.get("dry_run", True):
-        (out / "outbox.txt").write_text(message.as_string(), encoding="utf-8")
-        print(f"\n--- DRY RUN EMAIL ---\nSubject: {message['Subject']}\n\n{message.get_content()}")
+        text = f"Subject: {message['Subject']}\n\n{message.get_content()}"
+        (out / "outbox.txt").write_text(text, encoding="utf-8")
+        print("\n--- DRY RUN EMAIL ---\n" + text)
         return
     with smtplib.SMTP(config["host"], config.get("port", 587), timeout=20) as smtp:
         smtp.starttls()
@@ -149,6 +150,7 @@ def run(config, today):
                    f"{len(issues)} lines need attention, {len(due)} due soon")
         log.info(summary)
         print(summary + f"\nOutput in {out}/")
+        return out, summary
     finally:
         log.removeHandler(handler)
         handler.close()
